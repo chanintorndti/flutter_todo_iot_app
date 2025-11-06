@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_todo_iot_app/screens/add_todo.dart';
+import 'package:flutter_todo_iot_app/screens/show_all_pm.dart';
 import 'package:flutter_todo_iot_app/screens/show_all_todo.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -34,7 +35,7 @@ class _FlutterTodoIoTAppState extends State<FlutterTodoIoTApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: ShowAllTodoUI(),
+      home: ShowAllPmUI(),
       theme: ThemeData(
         textTheme: GoogleFonts.kanitTextTheme(
           Theme.of(context).textTheme,

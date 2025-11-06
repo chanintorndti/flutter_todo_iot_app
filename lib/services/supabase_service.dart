@@ -2,6 +2,7 @@
 //C เพิ่ม R อ่าน U แก้ไข D ลบ
 
 import 'package:flutter/material.dart';
+import 'package:flutter_todo_iot_app/models/pm.dart';
 import 'package:flutter_todo_iot_app/models/todo.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -68,9 +69,7 @@ class SupabaseService {
     //ส่งข้อมูลไปยัง Supabase (แก้ไขข้อมูล)
     try {
       //ส่งไปบันทึก (แก้ไข)
-      await supabase.from('todo_tb')
-                    .update(todoMap)
-                    .eq('id', todo.id!);
+      await supabase.from('todo_tb').update(todoMap).eq('id', todo.id!);
 
       return true;
     } catch (ex) {
@@ -80,17 +79,43 @@ class SupabaseService {
   }
 
   //สร้างเมธอดลบข้อมูลออกจากตาราง todo_tb ใน supabase ----
-   Future<bool> deleteTodo(Todo todo) async {
+  Future<bool> deleteTodo(Todo todo) async {
     try {
       //เวลาลบไม่ต้องส่งข้อมูล มีแต่เงื่อนไขในการลบคือ id
-      await supabase.from('todo_tb')
-                    .delete()
-                    .eq('id', todo.id!);
+      await supabase.from('todo_tb').delete().eq('id', todo.id!);
 
       return true;
     } catch (ex) {
       print('พบปัญหาในการแก้ไขข้อมูล: $ex');
       return false;
+    }
+  }
+
+  //-----------------------------------------
+
+  //สร้างตัวแปรเก็บชื่อตารางที่จะทำงานด้วยใน Supabase
+  final String tableName1 = 'pm_tb';
+
+  Future<List<Pm>> getAllPm(context) async {
+    try {
+      final data = await supabase.from(tableName1).select('*').order('created_at', ascending: false);
+
+      final List<Pm> pm = data.map((e) => Pm.fromMap(e)).toList();
+
+      return pm;
+    } catch (ex) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'พบปัญหาในการดึงข้อมูล: $ex',
+            style: TextStyle(
+              color: Colors.white,
+            ),
+          ),
+          backgroundColor: Colors.red,
+        ),
+      );
+      throw Exception('พบปัญหาในการดึงข้อมูล: $ex');
     }
   }
 }
